@@ -6,7 +6,7 @@ CREATE TABLE departments(department_id int, department_name varchar(100));
 CREATE TABLE location(location_id int,location varchar(30));
 CREATE TABLE employees(employee_id int, employee_name varchar(50),
 gender enum('M','F'), age int, hire_date date,  designation varchar(100),
-department_id int, location_id int, salary decimal(10.2));
+department_id int, location_id int, salary decimal(10,2));
 ALTER TABLE employees ADD COLUMN email varchar(50);
 ALTER TABLE employees MODIFY COLUMN designation text;
 ALTER TABLE employees DROP COLUMN age;
