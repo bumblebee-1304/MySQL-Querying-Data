@@ -45,7 +45,7 @@ SELECT * FROM employees WHERE date_of_joining=2018 LIMIT 5;
 SELECT SUM(salary) AS fin_salsum FROM employees WHERE department_id=(SELECT department_id FROM departments_info WHERE department_name='Finance');
 SELECT MIN(age) AS min_age FROM employees;
 SELECT MAX(salary) AS max_sal FROM employees GROUP BY location_id;
-SELECT AVG(salary) AS avg_sal FROM employees GROUP BY designation HAVING designation LIKE '%Analyst%';
+SELECT AVG(salary) AS avg_sal FROM employees GROUP BY designation WHERE designation LIKE '%Analyst%' GROUP BY designation;
 SELECT department_id FROM employees GROUP BY department_id HAVING COUNT(employee_id)<3;
 SELECT location_id FROM employees GROUP BY gender HAVING gender='F' AND AVG(age)<30;
 SELECT employees.employee_name,employees.designation,departments_info.department_name
